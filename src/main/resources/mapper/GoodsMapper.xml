@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.spring_boot_demo1.mapper.GoodsMapper">
+
+    <select id="selectAll" resultType="Goods">
+        select id,name,stock from goods
+    </select>
+
+    <select id="selectById" resultType="Goods">
+        select id,name,stock from goods where id = #{id}
+    </select>
+
+    <update id="deductStock">
+        update goods set stock = stock - #{count} where id = #{id}
+    </update>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into goods (name,stock) values(#{name},#{stock})
+    </insert>
+
+    <delete id="deleteById">
+        delete from goods where id = #{id}
+    </delete>
+
+    <update id="update">
+        update goods set name = #{name},stock = #{stock} where id = #{id}
+    </update>
+
+</mapper>

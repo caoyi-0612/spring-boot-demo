@@ -8,7 +8,7 @@ public class BizException extends RuntimeException{
     public  BizException(ResultCode resultCode){
         super(resultCode.getMsg());
         this.code=resultCode.getCode();
-    }
+    }//可以BizException（code，msg）
 
     public Integer getCode(){
         return  code;

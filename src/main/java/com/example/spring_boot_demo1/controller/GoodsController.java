@@ -12,6 +12,9 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import com.example.spring_boot_demo1.common.Result;
+import com.example.spring_boot_demo1.common.ResultCode;
+import com.example.spring_boot_demo1.exception.BizException;
 
 
 @RestController
@@ -36,17 +39,16 @@ public class GoodsController {
 
     // 扣库存：POST /goods/deduct?id=1&count=3
     @GetMapping("/deduct")
-    @Transactional // 注解事务：方法里所有SQL要么全成，要么全回滚
-    public String deductStock(Integer id, Integer count) {
-        Goods goods = goodsMapper.selectById(id);
-        if (goods == null) {
-            return "商品不存在";
+    public Result<Integer> deductStock(Integer id,Integer count){
+        Goods goods=goodsMapper.selectById(id);
+        if(goods == null){
+            throw new BizException(ResultCode.NOT_FOUND);
         }
-        if (goods.getStock() < count) {
-            return "库存不足，当前库存：" + goods.getStock();
+        if(goods.getStock()<count){
+            throw new BizException(ResultCode.STOCK_NOT_ENOUGH);
         }
         goodsMapper.deductStock(id, count);
-        return "扣减成功，剩余库存：" + (goods.getStock() - count);
+        return Result.success(goods.getStock()-count);
     }
 
     @GetMapping("/add")

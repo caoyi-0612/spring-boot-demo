@@ -3,6 +3,7 @@ package com.example.spring_boot_demo1.exception;
 import com.example.spring_boot_demo1.common.Result;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import com.example.spring_boot_demo1.common.ResultCode;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -13,6 +14,6 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler (Exception.class)
     public Result<?> handleOther(Exception e){
-        return Result.error(500,"服务器内部错误");
+        return Result.error(ResultCode.SERVER_ERROR);
     }
 }

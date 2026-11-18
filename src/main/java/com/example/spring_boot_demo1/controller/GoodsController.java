@@ -6,16 +6,15 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import com.example.spring_boot_demo1.common.Result;
 import com.example.spring_boot_demo1.common.ResultCode;
 import com.example.spring_boot_demo1.exception.BizException;
 
+import com.example.spring_boot_demo1.service.GoodsService;
 
 @RestController
 @RequestMapping("/goods")
@@ -24,6 +23,9 @@ public class GoodsController {
     // 自动注入Mapper：Spring帮你把实例送过来，不用自己new、自己开session
     @Autowired
     private GoodsMapper goodsMapper;
+
+    @Autowired 
+    private GoodsService goodsService;
 
     // 查询全部商品：GET /goods/list
     @GetMapping("/list")
@@ -40,15 +42,7 @@ public class GoodsController {
     // 扣库存：POST /goods/deduct?id=1&count=3
     @GetMapping("/deduct")
     public Result<Integer> deductStock(Integer id,Integer count){
-        Goods goods=goodsMapper.selectById(id);
-        if(goods == null){
-            throw new BizException(ResultCode.NOT_FOUND);
-        }
-        if(goods.getStock()<count){
-            throw new BizException(ResultCode.STOCK_NOT_ENOUGH);
-        }
-        goodsMapper.deductStock(id, count);
-        return Result.success(goods.getStock()-count);
+        return Result.success(goodsService.deductstock(id, count));
     }
 
     @GetMapping("/add")

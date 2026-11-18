@@ -22,6 +22,10 @@ public class Result<T> {
         return result;
     }
 
+    public static <T> Result<T> error(ResultCode resultCode){
+        return error(resultCode.getCode(),resultCode.getMsg());
+    }
+
     public Integer getCode(){return  code;}
     public void setCode(Integer code){this.code=code;}
 

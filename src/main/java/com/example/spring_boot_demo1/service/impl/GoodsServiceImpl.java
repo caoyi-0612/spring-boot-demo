@@ -80,4 +80,9 @@ public class GoodsServiceImpl implements GoodsService{
         }
         return rows;
     }
+
+    @Override 
+    public List<Goods> listWithCategory(){
+        return goodsMapper.selectAllWithCategory();
+    }
 }

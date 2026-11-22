@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import com.example.spring_boot_demo1.common.Result;
 
 import com.example.spring_boot_demo1.service.GoodsService;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/goods")
@@ -57,5 +59,9 @@ public class GoodsController {
         return Result.success(goodsService.page(pageNum, pageSize));
     }
     
+    @GetMapping("/list-with-category")
+    public Result<List<Goods>> listWithCategory() {
+        return Result.success(goodsService.listWithCategory());
+    }
     
 }

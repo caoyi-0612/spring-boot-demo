@@ -19,4 +19,6 @@ public interface GoodsService {
     Integer delete(Integer id);
 
     Integer update(Goods goods);
+
+    List<Goods> listWithCategory();
 }

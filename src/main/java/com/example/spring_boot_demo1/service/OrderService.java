@@ -1,0 +1,9 @@
+package com.example.spring_boot_demo1.service;
+
+import java.util.List;
+
+import com.example.spring_boot_demo1.pojo.Order;
+
+public interface OrderService {
+    List<Order> listOrder();
+}

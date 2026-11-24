@@ -63,5 +63,11 @@ public class GoodsController {
     public Result<List<Goods>> listWithCategory() {
         return Result.success(goodsService.listWithCategory());
     }
+
+    @GetMapping("/list-with-all")
+    public Result<List<Goods>> listWithAll() {
+        return Result.success(goodsService.listWithAll());
+    }
+    
     
 }

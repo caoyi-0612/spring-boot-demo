@@ -6,6 +6,8 @@ public class Goods {
     private Integer stock;
     private Integer categoryId;
     private String categoryName;
+    private Integer sellerId;
+    private String sellerName;
 
     // 无参构造
     public Goods() {}
@@ -21,4 +23,8 @@ public class Goods {
     public void setCategoryId(Integer categoryId){this.categoryId=categoryId;}
     public String getCategoryName(){return categoryName;}
     public void setCategoryName(String categoryName){this.categoryName=categoryName;}
+    public Integer getSellerId(){return sellerId;}
+    public void setSellerId(Integer sellerId){this.sellerId=sellerId;}
+    public String getSellerName(){return sellerName;}
+    public void setSellerName(String sellerName){this.sellerName=sellerName;}
 }

@@ -21,4 +21,6 @@ public interface GoodsService {
     Integer update(Goods goods);
 
     List<Goods> listWithCategory();
+
+    List<Goods> listWithAll();
 }

@@ -85,4 +85,9 @@ public class GoodsServiceImpl implements GoodsService{
     public List<Goods> listWithCategory(){
         return goodsMapper.selectAllWithCategory();
     }
+
+    @Override 
+    public  List<Goods> listWithAll(){
+        return goodsMapper.selectAllWithAll();
+    }
 }

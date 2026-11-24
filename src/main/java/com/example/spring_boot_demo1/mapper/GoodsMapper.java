@@ -13,4 +13,5 @@ public interface GoodsMapper {
     int deleteById(Integer id);
     int update(Goods goods);
     List<Goods> selectAllWithCategory();
+    List<Goods> selectAllWithAll();
 }

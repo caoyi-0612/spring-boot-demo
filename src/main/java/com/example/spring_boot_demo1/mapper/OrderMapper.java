@@ -1,0 +1,10 @@
+package com.example.spring_boot_demo1.mapper;
+
+import java.util.List;
+import com.example.spring_boot_demo1.pojo.Order;
+import org.apache.ibatis.annotations.Mapper;
+
+@Mapper 
+public interface OrderMapper {
+    List<Order> selectOrder();
+}

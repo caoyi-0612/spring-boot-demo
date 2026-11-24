@@ -36,4 +36,15 @@
         left join category c on g.category_id = c.id
     </select>
 
+    <select id="selectAllWithAll" resultType="Goods">
+        select g.id,g.name,g.stock,
+        g.category_id as categoryId,
+        c.name as categoryName,
+        g.seller_Id as sellerId,
+        s.username as sellerName
+        from goods g
+        left join category c on g.category_id = c.id
+        left join seller s on g.seller_id = s.id
+    </select>
+
 </mapper>

@@ -1,8 +1,17 @@
 package com.example.spring_boot_demo1.pojo;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public class Goods {
     private Integer id;
+
+    @NotBlank (message="商品名称不能为空")
     private String name;
+
+    @NotNull (message="库存不能为空")
+    @Min (value=0,message = "库存不能为负数")
     private Integer stock;
     private Integer categoryId;
     private String categoryName;

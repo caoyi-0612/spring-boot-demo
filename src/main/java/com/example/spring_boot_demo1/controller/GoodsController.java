@@ -3,6 +3,8 @@ package com.example.spring_boot_demo1.controller;
 import com.example.spring_boot_demo1.pojo.Goods;
 import com.github.pagehelper.PageInfo;
 
+import jakarta.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,7 +42,7 @@ public class GoodsController {
     }
 
     @GetMapping("/add")
-    public Result<Integer> addGoods(Goods goods) {
+    public Result<Integer> addGoods(@Valid Goods goods) {
         return Result.success(goodsService.add(goods));
     }
 

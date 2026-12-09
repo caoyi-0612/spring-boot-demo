@@ -2,7 +2,7 @@ package com.example.spring_boot_demo1.common;
 
 public enum ResultCode {
     SUCCESS(200,"成功"),
-    PARAM_ERROR(100,"参数错误"),
+    PARAM_ERROR(400,"参数错误"),
     NOT_FOUND(404,"资源不存在"),
     STOCK_NOT_ENOUGH(4001,"库存不足"),
     SERVER_ERROR(500,"服务器内部错误");

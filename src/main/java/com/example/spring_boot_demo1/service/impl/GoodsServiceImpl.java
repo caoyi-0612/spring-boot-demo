@@ -5,20 +5,34 @@ import com.example.spring_boot_demo1.exception.BizException;
 import com.example.spring_boot_demo1.mapper.GoodsMapper;
 import com.example.spring_boot_demo1.pojo.Goods;
 import com.example.spring_boot_demo1.service.GoodsService;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Service 
 public class GoodsServiceImpl implements GoodsService{
 
+    private static final Logger log = LoggerFactory.getLogger(GoodsServiceImpl.class);
+
     @Autowired 
     private GoodsMapper goodsMapper;
+
+    @Autowired 
+    private StringRedisTemplate redisTemplate;
+
+    @Autowired 
+    private ObjectMapper objectMapper;
 
     @Override 
     @Transactional 
@@ -41,9 +55,29 @@ public class GoodsServiceImpl implements GoodsService{
 
     @Override 
     public Goods getById(Integer id){
+        String key="goods:"+id;
+
+        String cached=redisTemplate.opsForValue().get(key);
+        if(cached!=null){
+            try{
+                log.info("缓存命中,key={}",key);
+                return objectMapper.readValue(cached,Goods.class);
+            }catch(JsonProcessingException e){
+                log.warn("缓存反序列化失败,降级查库,key={}",key,e);
+            }
+        }
+
         Goods goods=goodsMapper.selectById(id);
         if(goods==null){
             throw new BizException(ResultCode.NOT_FOUND);
+        }
+
+        try{
+            redisTemplate.opsForValue()
+                .set(key, objectMapper.writeValueAsString(goods),30,TimeUnit.MINUTES);
+            log.info("回写缓存,key={}",key);
+        }catch(JsonProcessingException e){
+            log.warn("缓存序列化失败,跳过回写,key={}",key,e);
         }
         return  goods;
     }

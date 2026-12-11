@@ -6,4 +6,6 @@ import com.example.spring_boot_demo1.pojo.Order;
 
 public interface OrderService {
     List<Order> listOrder();
+
+    List<Order> selectByBuyerName(String buyerName);
 }

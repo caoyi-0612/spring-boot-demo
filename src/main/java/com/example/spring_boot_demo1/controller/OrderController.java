@@ -9,7 +9,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.spring_boot_demo1.common.Result;
 import com.example.spring_boot_demo1.service.OrderService;
+
+import jakarta.validation.Valid;
+
 import com.example.spring_boot_demo1.pojo.Order;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController 
 @RequestMapping("/orders")
@@ -22,4 +27,10 @@ public class OrderController {
     public Result<List<Order>> listOrder(){
         return Result.success(orderService.listOrder());
     }
+
+    @GetMapping("/select-buyer-name")
+    public Result<List<Order>> selectByBuyerName(@Valid String buyerName) {
+        return Result.success(orderService.selectByBuyerName(buyerName));
+    }
+    
 }

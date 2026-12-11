@@ -124,4 +124,9 @@ public class GoodsServiceImpl implements GoodsService{
     public  List<Goods> listWithAll(){
         return goodsMapper.selectAllWithAll();
     }
+
+    @Override
+    public  List<Goods> selectByCategoryId(Integer categoryId){
+        return goodsMapper.selectByCategoryId(categoryId);
+    }
 }

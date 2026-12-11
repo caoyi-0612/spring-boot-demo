@@ -3,9 +3,13 @@ package com.example.spring_boot_demo1.pojo;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import jakarta.validation.constraints.NotBlank;
+
 public class Order {
     private Integer orderId;
     private Integer goodsId;
+
+    @NotBlank(message = "购买人名字不能为空")
     private String buyerName;
     private Integer count;
     private BigDecimal totalPrice;

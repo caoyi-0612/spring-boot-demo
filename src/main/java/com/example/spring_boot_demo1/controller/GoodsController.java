@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import com.example.spring_boot_demo1.common.Result;
 
 import com.example.spring_boot_demo1.service.GoodsService;
-import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 @RestController
@@ -71,5 +71,9 @@ public class GoodsController {
         return Result.success(goodsService.listWithAll());
     }
     
+    @GetMapping("/by-category")
+    public Result<List<Goods>> selectByCategoryId(@Valid Integer categoryId) {
+        return Result.success(goodsService.selectByCategoryId(categoryId));
+    }
     
 }

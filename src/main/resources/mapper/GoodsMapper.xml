@@ -47,4 +47,12 @@
         left join seller s on g.seller_id = s.id
     </select>
 
+    <select id="selectByCategoryId" resultType="Goods">
+        select g.id,g.name,g.stock,
+        c.name as categoryName
+        from goods g
+        left join category c on g.category_id = c.id
+        where g.category_id = #{categoryId}
+    </select>
+
 </mapper>

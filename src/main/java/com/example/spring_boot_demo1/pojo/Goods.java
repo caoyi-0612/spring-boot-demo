@@ -13,6 +13,8 @@ public class Goods {
     @NotNull (message="库存不能为空")
     @Min (value=0,message = "库存不能为负数")
     private Integer stock;
+
+    @Min (value=0,message = "商品分类Id不能为负数")
     private Integer categoryId;
     private String categoryName;
     private Integer sellerId;

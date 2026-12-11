@@ -18,4 +18,9 @@ public class OrderServiceImpl implements OrderService{
     public List<Order> listOrder(){
         return orderMapper.selectOrder();
     }
+
+    @Override
+    public List<Order> selectByBuyerName(String buyerName){
+        return orderMapper.selectByBuyerName(buyerName);
+    }
 }

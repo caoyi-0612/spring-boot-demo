@@ -55,4 +55,13 @@
         where g.category_id = #{categoryId}
     </select>
 
+    <select id="selectByName" resultType="Goods">
+        select g.id,g.name,g.stock,
+        g.category_id as categoryId,
+        c.name as categoryName
+        from goods g
+        left join category c on g.category_id = c.id
+        where g.name like concat('%',#{keyword},'%')
+    </select>
+
 </mapper>

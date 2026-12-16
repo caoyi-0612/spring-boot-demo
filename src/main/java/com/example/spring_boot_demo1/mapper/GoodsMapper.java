@@ -15,4 +15,5 @@ public interface GoodsMapper {
     List<Goods> selectAllWithCategory();
     List<Goods> selectAllWithAll();
     List<Goods> selectByCategoryId(Integer categoryId);
+    List<Goods> selectByName(String keyword);
 }

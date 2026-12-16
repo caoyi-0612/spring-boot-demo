@@ -6,10 +6,12 @@ import com.example.spring_boot_demo1.mapper.GoodsMapper;
 import com.example.spring_boot_demo1.pojo.Goods;
 import com.example.spring_boot_demo1.service.GoodsService;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -80,6 +82,47 @@ public class GoodsServiceImpl implements GoodsService{
             log.warn("缓存序列化失败,跳过回写,key={}",key,e);
         }
         return  goods;
+    }
+
+    @Override
+    public List<Goods> selectByName(String keyword){
+        if(keyword==null||keyword.isBlank()){
+            return new ArrayList<>();
+        }
+
+        String key="goods:search:"+keyword;
+
+        String cached=redisTemplate.opsForValue().get(key);
+        if(cached!=null){
+            try{
+                log.info("缓存命中,key={}",key);
+                return objectMapper.readValue(cached,new TypeReference<List<Goods>>() {} );
+            }catch(JsonProcessingException e){
+                log.warn("缓存反序列化失败,降级查库,key={}",key,e);
+            }
+        }
+
+        List<Goods> list=goodsMapper.selectByName(keyword);
+
+        if(list.isEmpty()){
+            try{
+                redisTemplate.opsForValue()
+                    .set(key,objectMapper.writeValueAsString(list),5,TimeUnit.MINUTES);
+                log.info("回写缓存,key={}",key);
+            }catch(JsonProcessingException e){
+                log.warn("缓存序列化失败,跳过回写,key={}",key,e);
+            }
+            return list;
+        }
+
+        try{
+            redisTemplate.opsForValue()
+                .set(key,objectMapper.writeValueAsString(list),30,TimeUnit.MINUTES);
+            log.info("回写缓存,key={}",key);
+        }catch(JsonProcessingException e){
+            log.warn("缓存序列化失败,跳过回写,key={}",key,e);
+        }
+        return list;
     }
 
     @Override 

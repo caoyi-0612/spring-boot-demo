@@ -25,4 +25,6 @@ public interface GoodsService {
     List<Goods> listWithAll();
 
     List<Goods> selectByCategoryId(Integer categoryId);
+
+    List<Goods> selectByName(String keyword);
 }

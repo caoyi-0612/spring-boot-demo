@@ -1,5 +1,6 @@
 package com.example.spring_boot_demo1.controller;
 
+
 import com.example.spring_boot_demo1.pojo.Goods;
 import com.github.pagehelper.PageInfo;
 
@@ -16,12 +17,15 @@ import com.example.spring_boot_demo1.service.GoodsService;
 
 
 
+
+
 @RestController
 @RequestMapping("/goods")
 public class GoodsController {
 
     @Autowired 
     private GoodsService goodsService;
+
 
     // 查询全部商品：GET /goods/list
     @GetMapping("/list")
@@ -72,8 +76,13 @@ public class GoodsController {
     }
     
     @GetMapping("/by-category")
-    public Result<List<Goods>> selectByCategoryId(@Valid Integer categoryId) {
+    public Result<List<Goods>> selectByCategoryId(Integer categoryId) {
         return Result.success(goodsService.selectByCategoryId(categoryId));
+    }
+
+    @GetMapping("/like")
+    public Result<List<Goods>> selectByName(String keyword) {
+        return Result.success(goodsService.selectByName(keyword));
     }
     
 }

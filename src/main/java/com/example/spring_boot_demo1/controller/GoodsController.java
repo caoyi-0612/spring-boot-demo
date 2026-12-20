@@ -56,7 +56,7 @@ public class GoodsController {
     }
 
     @GetMapping("/update")
-    public Result<Integer> update(Goods goods) {
+    public Result<Integer> update(@Valid Goods goods) {
         return Result.success(goodsService.update(goods));
     }
 

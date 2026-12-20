@@ -8,4 +8,6 @@ public interface OrderService {
     List<Order> listOrder();
 
     List<Order> selectByBuyerName(String buyerName);
+
+    Integer createOrder(Order order);
 }

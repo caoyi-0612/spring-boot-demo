@@ -14,6 +14,9 @@ import jakarta.validation.Valid;
 
 import com.example.spring_boot_demo1.pojo.Order;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 
 @RestController 
@@ -32,5 +35,11 @@ public class OrderController {
     public Result<List<Order>> selectByBuyerName(@Valid String buyerName) {
         return Result.success(orderService.selectByBuyerName(buyerName));
     }
+
+    @PostMapping("/create")
+    public Result<Integer> createOrder(@Valid Order order) {
+        return Result.success(orderService.createOrder(order));
+    }
+    
     
 }

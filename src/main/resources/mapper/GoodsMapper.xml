@@ -5,11 +5,11 @@
 <mapper namespace="com.example.spring_boot_demo1.mapper.GoodsMapper">
 
     <select id="selectAll" resultType="Goods">
-        select id,name,stock from goods
+        select id,name,stock,price from goods
     </select>
 
     <select id="selectById" resultType="Goods">
-        select id,name,stock from goods where id = #{id}
+        select id,name,stock,price from goods where id = #{id}
     </select>
 
     <update id="deductStock">
@@ -17,7 +17,7 @@
     </update>
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        insert into goods (name,stock) values(#{name},#{stock})
+        insert into goods (name,stock,price) values(#{name},#{stock},#{price})
     </insert>
 
     <delete id="deleteById">
@@ -25,11 +25,11 @@
     </delete>
 
     <update id="update">
-        update goods set name = #{name},stock = #{stock} where id = #{id}
+        update goods set name = #{name},stock = #{stock},price=#{price} where id = #{id}
     </update>
 
     <select id="selectAllWithCategory" resultType="Goods">
-        select g.id,g.name,g.stock,
+        select g.id,g.name,g.stock,g.price,
         g.category_id as categoryId,
         c.name as categoryName
         from goods g 
@@ -37,7 +37,7 @@
     </select>
 
     <select id="selectAllWithAll" resultType="Goods">
-        select g.id,g.name,g.stock,
+        select g.id,g.name,g.stock,g.price,
         g.category_id as categoryId,
         c.name as categoryName,
         g.seller_Id as sellerId,
@@ -48,7 +48,7 @@
     </select>
 
     <select id="selectByCategoryId" resultType="Goods">
-        select g.id,g.name,g.stock,
+        select g.id,g.name,g.stock,g.price,
         c.name as categoryName
         from goods g
         left join category c on g.category_id = c.id
@@ -56,7 +56,7 @@
     </select>
 
     <select id="selectByName" resultType="Goods">
-        select g.id,g.name,g.stock,
+        select g.id,g.name,g.stock,g.price,
         g.category_id as categoryId,
         c.name as categoryName
         from goods g

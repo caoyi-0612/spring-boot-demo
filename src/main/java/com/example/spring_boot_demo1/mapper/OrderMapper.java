@@ -9,4 +9,6 @@ public interface OrderMapper {
     List<Order> selectOrder();
 
     List<Order> selectByBuyerName(String buyerName);
+
+    int insert(Order order);
 }

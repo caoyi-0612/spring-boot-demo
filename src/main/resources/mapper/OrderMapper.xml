@@ -22,5 +22,10 @@
         left join category c on g.category_id = c.id
         where buyer_name = #{buyerName}
     </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="orderId">
+        insert into orders (goods_id,buyer_name,count,total_price)
+        values(#{goodsId},#{buyerName},#{count},#{totalPrice})
+    </insert>
     
 </mapper>

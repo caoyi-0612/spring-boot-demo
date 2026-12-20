@@ -4,14 +4,22 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Min;
 
 public class Order {
     private Integer orderId;
+
+    @NotNull(message = "商品id不能为空")
     private Integer goodsId;
 
     @NotBlank(message = "购买人名字不能为空")
     private String buyerName;
+    
+    @NotNull(message = "购买数量不能为空")
+    @Min(value=1,message="购买数必须大于0")
     private Integer count;
+
     private BigDecimal totalPrice;
     private LocalDateTime createTime;
     private String goodsName;

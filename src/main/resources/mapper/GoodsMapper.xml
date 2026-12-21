@@ -13,7 +13,7 @@
     </select>
 
     <update id="deductStock">
-        update goods set stock = stock - #{count} where id = #{id}
+        update goods set stock = stock - #{count} where id = #{id} and stock &gt;=  #{count}
     </update>
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">

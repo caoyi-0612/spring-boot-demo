@@ -46,8 +46,10 @@ public class OrderServiceImpl implements OrderService{
             throw new BizException(ResultCode.STOCK_NOT_ENOUGH);
         }
 
-        goodsMapper.deductStock(order.getGoodsId(),order.getCount());
-
+        int s=goodsMapper.deductStock(order.getGoodsId(),order.getCount());
+        if(s==0){
+            throw new BizException(ResultCode.STOCK_NOT_ENOUGH);
+        }
         order.setTotalPrice(goods.getPrice().multiply(BigDecimal.valueOf(order.getCount())));
         orderMapper.insert(order);
 

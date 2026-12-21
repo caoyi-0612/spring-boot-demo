@@ -46,7 +46,10 @@ public class GoodsServiceImpl implements GoodsService{
         if(goods.getStock()<count){
             throw new BizException(ResultCode.STOCK_NOT_ENOUGH);
         }
-        goodsMapper.deductStock(id, count);
+        int s=goodsMapper.deductStock(id, count);
+        if (s==0) {
+            throw new BizException(ResultCode.STOCK_NOT_ENOUGH);
+        }
         return goods.getStock()-count;
     }
 

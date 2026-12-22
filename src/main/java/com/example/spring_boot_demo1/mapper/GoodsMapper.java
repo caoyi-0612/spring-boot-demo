@@ -16,4 +16,5 @@ public interface GoodsMapper {
     List<Goods> selectAllWithAll();
     List<Goods> selectByCategoryId(Integer categoryId);
     List<Goods> selectByName(String keyword);
+    int restoreStock(Integer id,Integer count);
 }

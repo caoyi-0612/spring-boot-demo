@@ -24,7 +24,10 @@ public class Order {
     private LocalDateTime createTime;
     private String goodsName;
     private String categoryName;
+    private Integer status;
 
+    public Integer getStatus() { return status; }
+    public void setStatus(Integer status) { this.status = status; }
     public Integer getOrderId() { return orderId; }
     public void setOrderId(Integer orderId) { this.orderId = orderId; }
     public String getBuyerName() { return buyerName; }

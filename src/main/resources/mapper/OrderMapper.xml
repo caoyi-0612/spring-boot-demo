@@ -28,4 +28,13 @@
         values(#{goodsId},#{buyerName},#{count},#{totalPrice})
     </insert>
     
+    <select id="selectById" resultType="Order">
+        select id as orderId,goods_id as goodsId,count,status
+        from orders where id = #{orderId}
+    </select>
+
+    <update id="cancelOrder">
+        update orders set status = 1 where id = #{orderId} and status = 0
+    </update>
+
 </mapper>

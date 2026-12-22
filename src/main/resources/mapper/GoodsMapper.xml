@@ -64,4 +64,8 @@
         where g.name like concat('%',#{keyword},'%')
     </select>
 
+    <update id="restoreStock">
+        update goods set stock = stock + #{count} where id = #{id}
+    </update>
+
 </mapper>

@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -14,8 +15,6 @@ import jakarta.validation.Valid;
 
 import com.example.spring_boot_demo1.pojo.Order;
 import org.springframework.web.bind.annotation.PostMapping;
-
-
 
 @RestController 
 @RequestMapping("/orders")
@@ -39,5 +38,9 @@ public class OrderController {
         return Result.success(orderService.createOrder(order));
     }
     
+    @PostMapping("/{id}/cancel")
+    public Result<Integer> cancelOrder(@PathVariable Integer id) {
+        return Result.success(orderService.cancelOrder(id));
+    }
     
 }

@@ -11,4 +11,8 @@ public interface OrderMapper {
     List<Order> selectByBuyerName(String buyerName);
 
     int insert(Order order);
+
+    Order selectById(Integer orderId);
+
+    int cancelOrder(Integer orderId);
 }

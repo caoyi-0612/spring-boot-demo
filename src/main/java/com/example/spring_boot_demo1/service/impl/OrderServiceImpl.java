@@ -55,4 +55,21 @@ public class OrderServiceImpl implements OrderService{
 
         return  order.getOrderId();
     }
+
+    @Override
+    @Transactional
+    public Integer cancelOrder(Integer orderId){
+        Order order = orderMapper.selectById(orderId);
+        if(order==null){
+            throw new BizException(ResultCode.NOT_FOUND);
+        }
+
+        int rows = orderMapper.cancelOrder(orderId);
+        if(rows == 0){
+            throw new BizException(ResultCode.ORDER_CANCELLED);
+        }
+
+        goodsMapper.restoreStock(order.getGoodsId(), order.getCount());
+        return orderId;
+    }
 }

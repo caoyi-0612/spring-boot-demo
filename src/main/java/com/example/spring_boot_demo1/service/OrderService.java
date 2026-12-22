@@ -10,4 +10,6 @@ public interface OrderService {
     List<Order> selectByBuyerName(String buyerName);
 
     Integer createOrder(Order order);
+
+    Integer cancelOrder(Integer orderId);
 }

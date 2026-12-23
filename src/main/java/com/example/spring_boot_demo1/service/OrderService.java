@@ -12,4 +12,7 @@ public interface OrderService {
     Integer createOrder(Order order);
 
     Integer cancelOrder(Integer orderId);
+
+    List<Order> listByStatus(Integer status);
+    
 }

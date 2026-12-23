@@ -37,4 +37,18 @@
         update orders set status = 1 where id = #{orderId} and status = 0
     </update>
 
+    <select id="selectByStatus" resultType="Order">
+        select o.id as orderId,o.goods_id as goodsId,o.buyer_name as buyerName,
+            o.count,o.total_price as totalPrice,o.create_time as createTime,
+            o.status,g.name as goodsName,c.name as categoryName
+        from orders o
+        left join goods g on o.goods_id = g.id
+        left join category c on g.category_id = c.id
+        <where>
+            <if test="status != null">
+                o.status = #{status}
+            </if>
+        </where>
+    </select>
+
 </mapper>

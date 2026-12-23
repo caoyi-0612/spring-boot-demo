@@ -72,4 +72,12 @@ public class OrderServiceImpl implements OrderService{
         goodsMapper.restoreStock(order.getGoodsId(), order.getCount());
         return orderId;
     }
+
+    @Override
+    public List<Order> listByStatus(Integer status){
+        if(status != null && status != 0 && status != 1){
+            throw new BizException(ResultCode.PARAM_ERROR);
+        }
+        return orderMapper.selectByStatus(status);
+    }
 }

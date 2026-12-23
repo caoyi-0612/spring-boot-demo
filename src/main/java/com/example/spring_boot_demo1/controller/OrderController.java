@@ -15,6 +15,8 @@ import jakarta.validation.Valid;
 
 import com.example.spring_boot_demo1.pojo.Order;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController 
 @RequestMapping("/orders")
@@ -41,6 +43,11 @@ public class OrderController {
     @PostMapping("/{id}/cancel")
     public Result<Integer> cancelOrder(@PathVariable Integer id) {
         return Result.success(orderService.cancelOrder(id));
+    }
+    
+    @GetMapping("/list-by-status")
+    public Result<List<Order>> listByStatus(@RequestParam(required = false) Integer status) {
+        return Result.success(orderService.listByStatus(status));
     }
     
 }

@@ -15,6 +15,7 @@ Java 17、Spring Boot 3、MyBatis、MySQL、Redis、PageHelper、SLF4J
 - GET /goods/list-with-all 商品+分类+卖家
 - GET /goods/by-category 按分类查询
 - GET /goods/like 模糊搜索（Redis 缓存）
+- GET /goods/deduct 扣库存
 
 ### 订单
 - GET /orders/list-with-goods 订单+商品+分类
@@ -24,10 +25,11 @@ Java 17、Spring Boot 3、MyBatis、MySQL、Redis、PageHelper、SLF4J
 - GET /orders/list-by-status 按状态筛选
 
 ## 本地启动
-1. MySQL 建库并执行建表 SQL（4 张表）
-2. 启动 Redis（默认 6379）
-3. 在本地配置 src/main/resources/application.properties
-4. 运行 SpringBootDemo1Application（端口 8090）
+1. 环境准备：启动本地 MySQL 服务、Redis 服务（Redis 默认端口 6379）
+2. 执行项目 sql 目录下的 init.sql 脚本，完成数据库和数据表初始化
+3. 复制 src/main/resources/application.properties.example，重命名为 application.properties，填入你本地的数据库账号密码
+   （注：本地真实配置文件已加入 .gitignore，不会提交到远程仓库）
+4. 运行启动类 SpringBootDemo1Application，项目默认端口 8090
 
 ## 主要技术点
 - 统一返回 Result + 错误码枚举 + 全局异常处理

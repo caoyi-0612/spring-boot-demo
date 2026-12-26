@@ -17,3 +17,7 @@ spring.data.redis.port=6379
 spring.data.redis.database=0
 
 mybatis.configuration.log-impl=org.apache.ibatis.logging.stdout.StdOutImpl
+
+ai.base-url=https://api-inference.modelscope.cn/v1
+ai.api-key=012301230123
+ai.model=Qwen/Qwen3.8-Flash-Next

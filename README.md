@@ -4,6 +4,10 @@
 Java 17、Spring Boot 3、MyBatis、MySQL、Redis、PageHelper、SLF4J
 
 ## 功能模块与接口
+### AI
+- GET /ai/chat?message=xxx 调用大模型并返回回答
+- 配置项：ai.base-url / ai.model / ai.api-key（本地 application.properties，不提交）
+
 ### 商品
 - GET /goods/list 查询全部
 - GET /goods/{id} 按 id 查（Redis 缓存）

@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import com.example.spring_boot_demo1.common.Result;
 
 import com.example.spring_boot_demo1.service.GoodsService;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 
@@ -83,6 +85,11 @@ public class GoodsController {
     @GetMapping("/like")
     public Result<List<Goods>> selectByName(String keyword) {
         return Result.success(goodsService.selectByName(keyword));
+    }
+    
+    @GetMapping("/{id}/copy")
+    public Result<String> generateCopy(@PathVariable Integer id) {
+        return Result.success(goodsService.generateCopy(id));
     }
     
 }

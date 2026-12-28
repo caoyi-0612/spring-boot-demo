@@ -27,4 +27,6 @@ public interface GoodsService {
     List<Goods> selectByCategoryId(Integer categoryId);
 
     List<Goods> selectByName(String keyword);
+
+    String generateCopy(Integer id);
 }

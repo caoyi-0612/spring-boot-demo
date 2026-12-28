@@ -4,6 +4,7 @@ import com.example.spring_boot_demo1.common.ResultCode;
 import com.example.spring_boot_demo1.exception.BizException;
 import com.example.spring_boot_demo1.mapper.GoodsMapper;
 import com.example.spring_boot_demo1.pojo.Goods;
+import com.example.spring_boot_demo1.service.AiService;
 import com.example.spring_boot_demo1.service.GoodsService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -35,6 +36,23 @@ public class GoodsServiceImpl implements GoodsService{
 
     @Autowired 
     private ObjectMapper objectMapper;
+
+    @Autowired
+    private AiService aiService;
+
+    @Override
+    public String generateCopy(Integer id){
+        Goods goods = goodsMapper.selectById(id);
+        if(goods == null){
+            throw new BizException(ResultCode.NOT_FOUND);
+        }
+
+        String prompt = "请为下面的商品写一段不超过80字的营销文案，只输出文案："
+                +"商品名："+goods.getName()+"，价格："+goods.getPrice()
+                +"元"+"，库存："+goods.getStock()+"件。";
+
+        return aiService.chat(prompt);
+    }
 
     @Override 
     @Transactional 

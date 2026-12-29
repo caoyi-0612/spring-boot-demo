@@ -2,8 +2,10 @@ package com.example.spring_boot_demo1.service.impl;
 
 import com.example.spring_boot_demo1.common.ResultCode;
 import com.example.spring_boot_demo1.exception.BizException;
+import com.example.spring_boot_demo1.mapper.GoodsCopyMapper;
 import com.example.spring_boot_demo1.mapper.GoodsMapper;
 import com.example.spring_boot_demo1.pojo.Goods;
+import com.example.spring_boot_demo1.pojo.GoodsCopy;
 import com.example.spring_boot_demo1.service.AiService;
 import com.example.spring_boot_demo1.service.GoodsService;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -40,18 +42,35 @@ public class GoodsServiceImpl implements GoodsService{
     @Autowired
     private AiService aiService;
 
+    @Autowired
+    private GoodsCopyMapper goodsCopyMapper;
+
     @Override
     public String generateCopy(Integer id){
+        GoodsCopy existing=goodsCopyMapper.selectByGoodsId(id);
+        if(existing!=null){
+            log.info("商品文案命中落库缓存,goodsId={}",id);
+            return existing.getContent();
+        }
+
         Goods goods = goodsMapper.selectById(id);
-        if(goods == null){
+        if(goods==null){
             throw new BizException(ResultCode.NOT_FOUND);
         }
 
         String prompt = "请为下面的商品写一段不超过80字的营销文案，只输出文案："
-                +"商品名："+goods.getName()+"，价格："+goods.getPrice()
-                +"元"+"，库存："+goods.getStock()+"件。";
+                +"商品名："+goods.getName()
+                +"，价格："+goods.getPrice()+"元"
+                +"，库存："+goods.getStock()+"件。";
 
-        return aiService.chat(prompt);
+        String content = aiService.chat(prompt);
+
+        GoodsCopy copy= new GoodsCopy();
+        copy.setGoodsId(id);
+        copy.setContent(content);
+        goodsCopyMapper.insert(copy);
+
+        return content;
     }
 
     @Override 

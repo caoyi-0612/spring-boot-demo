@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.spring_boot_demo1.mapper.GoodsCopyMapper">
+
+    <select id="selectByGoodsId" resultType="GoodsCopy">
+        select id, goods_id as goodsId, content, create_time as createTime
+        from goods_copy
+        where goods_id = #{goodsId}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into goods_copy (goods_id, content)
+        values (#{goodsId}, #{content})
+    </insert>
+
+</mapper>

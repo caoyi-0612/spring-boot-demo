@@ -7,7 +7,7 @@ Java 17、Spring Boot 3、MyBatis、MySQL、Redis、PageHelper、SLF4J
 ### AI
 - GET /ai/chat?message=xxx 调用大模型并返回回答
 - 配置项：ai.base-url / ai.model / ai.api-key（本地 application.properties，不提交）
-- GET /goods/{id}/copy 根据商品信息生成营销文案
+- GET /goods/{id}/copy 利用ai根据商品信息生成营销文案并落库，后续复用
 
 ### 商品
 - GET /goods/list 查询全部

@@ -31,3 +31,10 @@ CREATE TABLE `category` (
    `status` tinyint NOT NULL DEFAULT '0',
    PRIMARY KEY (`id`)
  ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+ CREATE TABLE goods_copy (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    goods_id INT NOT NULL,
+    content TEXT NOT NULL,
+    create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_goods_id (goods_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

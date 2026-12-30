@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.spring_boot_demo1.mapper.AiCopyTaskMapper">
+
+    <select id="selectById" resultType="AiCopyTask">
+        select id, goods_id as goodsId, status, result, error_msg as errorMsg,
+               create_time as createTime, update_time as updateTime
+        from ai_copy_task
+        where id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into ai_copy_task (goods_id, status)
+        values (#{goodsId}, #{status})
+    </insert>
+
+    <update id="markSuccess">
+        update ai_copy_task
+        set status = 2, result = #{result}, error_msg = null
+        where id = #{id}
+    </update>
+
+    <update id="markFail">
+        update ai_copy_task
+        set status = 3, error_msg = #{errorMsg}
+        where id = #{id}
+    </update>
+
+</mapper>
